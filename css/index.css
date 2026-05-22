@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+body {
+    background: #f7f8f6;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.left {
+
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    background: #F8FAF8;
+}
+
+.right {
+
+    width: 50%;
+    padding: 80px;
+    color: white;
+
+    background: linear-gradient(135deg,
+            #2D5E4C,
+            #13444D);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    position: absolute;
+
+    top: 30px;
+    left: 40px;
+}
+
+.brand img {
+
+    width: 45px;
+}
+
+.login-card {
+
+    background: white;
+    padding: 35px;
+
+    margin-top: 30px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0px 10px 30px rgba(0, 0, 0, .08);
+}
+
+input {
+
+    width: 100%;
+    padding: 15px;
+
+    margin: 10px 0 20px;
+
+    border: none;
+
+    background: #F1F4F1;
+
+    border-radius: 12px;
+}
+
+button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #4F784E;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+button:hover {
+
+    transform: translateY(-2px);
+
+    background: #2D5E4C;
+}
+
+.options {
+
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.feature {
+
+    display: flex;
+    gap: 15px;
+
+    margin-top: 35px;
+}
+
+.testimonial {
+
+    margin-top: 50px;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, .10);
+
+    border: 1px solid rgba(255, 255, 255, .15);
+
+    backdrop-filter: blur(10px);
+
+    width: 100%;
+
+    max-width: 500px;
+
+}
+
+.quote {
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    opacity: .95;
+
+    margin-bottom: 20px;
+
+}
+
+.user {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+.avatar {
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .25);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 700;
+
+    font-size: 18px;
+
+}
+
+.user span {
+
+    display: block;
+
+    font-size: 13px;
+
+    opacity: .7;
+
+    margin-top: 3px;
+
+}
