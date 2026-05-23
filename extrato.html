@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BuckSys - Extrato de transações financeiras">
+    <title>BuckSys - Extrato</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- CSS BuckSys -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Estilos específicos do Extrato -->
+    <style>
+        /* ============================================
+           📄 ESTILOS EXTRATO
+           ============================================ */
+
+        .extrato-header {
+            background: linear-gradient(135deg, #3D9B76 0%, #2E7D5F 100%);
+            border-radius: 16px;
+            padding: 24px 32px;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .extrato-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .extrato-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .periodo-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .export-btn {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .export-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .export-btn i {
+            font-size: 1.1rem;
+        }
+
+        .filtros-extrato {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+
+        .filtros-extrato .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .filtros-extrato label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #616161;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filtros-extrato input,
+        .filtros-extrato select {
+            padding: 10px 14px;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            color: #424242;
+            background: white;
+            min-width: 160px;
+            transition: all 0.2s;
+        }
+
+        .filtros-extrato input:focus,
+        .filtros-extrato select:focus {
+            outline: none;
+            border-color: #3D9B76;
+            box-shadow: 0 0 0 3px rgba(61, 155, 118, 0.1);
+        }
+
+        .resumo-extrato {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .resumo-card {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .resumo-card .label {
+            font-size: 0.75rem;
+            color: #9E9E9E;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .resumo-card .valor {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .resumo-card .valor.receita {
+            color: #2E7D32;
+        }
+
+        .resumo-card .valor.despesa {
+            color: #C62828;
+        }
+
+        .resumo-card .valor.saldo {
+            color: #1565C0;
+        }
+
+        /* Linha de totais na tabela */
+        .tabela-total {
+            font-weight: 700;
+            background: #F5F5F5;
+        }
+
+        .tabela-total td {
+            border-top: 2px solid #BDBDBD !important;
+            padding-top: 16px !important;
+        }
+
+        /* Badge de mês */
+        .mes-divider {
+            background: #F5F5F5;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #616161;
+            text-transform: uppercase;
+        }
+
+        .mes-divider td {
+            padding: 10px 16px !important;
+        }
+
+        /* Responsividade */
+        @media (max-width: 767px) {
+            .extrato-header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .filtros-extrato {
+                flex-direction: column;
+            }
+
+            .filtros-extrato input,
+            .filtros-extrato select {
+                width: 100%;
+            }
+
+            .export-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .resumo-extrato {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+
+            .navbar-top,
+            .sidebar,
+            .mobile-nav,
+            .cookie-banner,
+            .filtros-extrato,
+            .export-btn,
+            .btn-action {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-left: 0 !important;
+                padding-top: 0 !important;
+            }
+
+            .extrato-header {
+                background: none !important;
+                color: black !important;
+                border: 1px solid #ccc;
+            }
+
+            .extrato-header .text-white {
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🍪 Cookie Banner -->
+    <div id="cookieBanner" class="cookie-banner" role="alert">
+        <i class="bi bi-cookie fs-4"></i>
+        <p>Utilizamos cookies essenciais. Ao continuar, você concorda.</p>
+        <button id="acceptCookies" class="btn btn-primary btn-sm">OK</button>
+    </div>
+
+    <!-- 📱 Navbar -->
+    <nav class="navbar navbar-top navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+                <i class="bi bi-cash-coin fs-3"></i>
+                BuckSys
+            </a>
+
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <a href="dashboard.html" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+
+                <div class="dropdown">
+                    <button class="user-avatar dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <span id="userAvatar">U</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="dashboard.html"><i class="bi bi-speedometer2"></i>
+                                Dashboard</a></li>
+                        <li><a class="dropdown-item" href="extrato.html"><i class="bi bi-calendar3"></i> Extrato</a>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><button class="dropdown-item text-danger"
+                                onclick="localStorage.removeItem('bucksys_user');location.href='index.html';"><i
+                                    class="bi bi-box-arrow-right"></i> Sair</button>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-2" href="#">
+                                <i class="bi bi-tag fs-5"></i> Categorias
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 📊 Conteúdo Principal -->
+    <main class="main-content">
+        <div class="container-fluid px-4 pt-5 mt-3">
+
+            <!-- Cabeçalho do Extrato -->
+            <div class="extrato-header d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h1 class="extrato-title">
+                        <i class="bi bi-calendar3 me-2"></i>Extrato Financeiro
+                    </h1>
+                    <p class="extrato-subtitle" id="periodoAtual">Carregando...</p>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <!-- Exportar CSV -->
+                    <button class="export-btn" onclick="window.extratoController.exportarCSV()"
+                        title="Exportar para Excel/CSV">
+                        <i class="bi bi-file-earmark-spreadsheet"></i> CSV
+                    </button>
+
+                    <!-- Exportar PDF -->
+                    <button class="export-btn" onclick="window.extratoController.exportarPDF()"
+                        title="Exportar para PDF">
+                        <i class="bi bi-file-earmark-pdf"></i> PDF
+                    </button>
+
+                    <!-- Imprimir -->
+                    <button class="export-btn" onclick="window.print()" title="Imprimir extrato">
+                        <i class="bi bi-printer"></i> Imprimir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-semibold mb-3"><i class="bi bi-funnel me-2"></i>Filtros</h6>
+
+                    <div class="filtros-extrato">
+                        <div class="form-group">
+                            <label for="filterDataInicio">Data Início</label>
+                            <input type="date" id="filterDataInicio">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterDataFim">Data Fim</label>
+                            <input type="date" id="filterDataFim">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterTipo">Tipo</label>
+                            <select id="filterTipo">
+                                <option value="">Todos</option>
+                                <option value="receita">Receitas</option>
+                                <option value="despesa">Despesas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterCategoria">Categoria</label>
+                            <select id="filterCategoria">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-primary btn-sm" onclick="window.extratoController.aplicarFiltros()">
+                                <i class="bi bi-check-lg me-1"></i> Filtrar
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-outline-secondary btn-sm"
+                                onclick="window.extratoController.limparFiltros()">
+                                <i class="bi bi-x-lg me-1"></i> Limpar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo -->
+            <div class="resumo-extrato" id="resumoExtrato">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <!-- Tabela -->
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 100px;">Data</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Tipo</th>
+                                    <th class="text-end">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="extratoBody">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                            <tfoot id="extratoFooter">
+                                <!-- Totais -->
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 📱 Navbar Superior -->
+        <nav class="navbar navbar-top navbar-expand-lg fixed-top" role="navigation" aria-label="Navegação principal">
+            <div class="container-fluid">
+                <button class="btn d-lg-none me-2" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="bi bi-list fs-4 text-dark"></i>
+                </button>
+
+                <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html"
+                    aria-label="BuckSys - Página inicial">
+                    <i class="bi bi-cash-coin fs-3"></i>
+                    BuckSys
+                </a>
+
+                <div class="d-flex align-items-center gap-3 ms-auto">
+                    <div class="dropdown">
+                        <button class="user-avatar dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Menu do usuário">
+                            <span id="userAvatar">U</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="dashboard.html"><i class="bi bi-speedometer2"></i>
+                                    Dashboard</a></li>
+                            <li><a class="dropdown-item" href="extrato.html"><i class="bi bi-calendar3"></i> Extrato</a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" href="#">
+                                    <i class="bi bi-tag fs-5"></i> Categorias
+                                </a>
+                            </li>
+                            <li><button class="dropdown-item text-danger"
+                                    onclick="localStorage.removeItem('bucksys_user');location.href='index.html';"><i
+                                        class="bi bi-box-arrow-right"></i> Sair</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 📋 Sidebar (Desktop) -->
+        <aside id="sidebar" class="sidebar d-lg-block" role="navigation" aria-label="Menu lateral">
+            <div class="pt-5 mt-4 px-3">
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-2" href="dashboard.html">
+                            <i class="bi bi-speedometer2 fs-5"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-2" href="#" data-bs-toggle="modal"
+                            data-bs-target="#modalTransacao">
+                            <i class="bi bi-plus-circle fs-5"></i> Nova Transação
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active d-flex align-items-center gap-2" href="extrato.html"
+                            aria-current="page">
+                            <i class="bi bi-calendar3 fs-5"></i> Extrato
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-2" href="dashboard.html">
+                            <i class="bi bi-pie-chart fs-5"></i> Relatórios
+                        </a>
+                    </li>
+                      <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-2" href="#">
+                            <i class="bi bi-tag fs-5"></i> Categorias
+                        </a>
+                    </li>
+                    <li class="nav-item mt-4">
+                        <a class="nav-link d-flex align-items-center gap-2" href="#">
+                            <i class="bi bi-gear fs-5"></i> Configurações
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 📱 Navbar Inferior (Mobile) -->
+        <nav class="mobile-nav" role="navigation" aria-label="Navegação mobile">
+            <a href="dashboard.html" class="nav-item">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="extrato.html" class="nav-item active" aria-current="page">
+                <i class="bi bi-calendar3"></i>
+                <span>Extrato</span> 
+            </a>
+
+            <button class="btn-add" data-bs-toggle="modal" data-bs-target="#modalTransacao"
+                aria-label="Adicionar nova transação">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+            <a href="dashboard.html" class="nav-item">
+                <i class="bi bi-pie-chart"></i>
+                <span>Relatórios</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-gear"></i>
+                <span>Ajustes</span>
+                
+            </a>
+        </nav>
+
+        <!-- ➕ Modal Nova Transação -->
+        <div class="modal fade" id="modalTransacao" tabindex="-1" aria-labelledby="modalTransacaoLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalTransacaoLabel">
+                            <i class="bi bi-plus-circle me-2"></i>Nova Transação
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+
+                    <form id="formTransacao"
+                        onsubmit="event.preventDefault(); window.extratoController?.adicionarTransacao?.();">
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="txDescricao" class="form-label">Descrição *</label>
+                                <input type="text" class="form-control" id="txDescricao"
+                                    placeholder="Ex: Salário, Aluguel, Mercado..." required>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-7">
+                                    <label for="txValor" class="form-label">Valor (R$) *</label>
+                                    <input type="number" class="form-control" id="txValor" placeholder="0,00"
+                                        step="0.01" min="0.01" required>
+                                </div>
+                                <div class="col-5">
+                                    <label for="txTipo" class="form-label">Tipo *</label>
+                                    <select class="form-select" id="txTipo" required>
+                                        <option value="" selected disabled>Selecione...</option>
+                                        <option value="receita">Receita</option>
+                                        <option value="despesa">Despesa</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="txCategoria" class="form-label">Categoria *</label>
+                                <select class="form-select" id="txCategoria" required>
+                                    <option value="" selected disabled>Selecione...</option>
+                                    <option value="Trabalho">Trabalho</option>
+                                    <option value="Extra">Renda Extra</option>
+                                    <option value="Moradia">Moradia</option>
+                                    <option value="Alimentação">Alimentação</option>
+                                    <option value="Transporte">Transporte</option>
+                                    <option value="Saúde">Saúde</option>
+                                    <option value="Educação">Educação</option>
+                                    <option value="Lazer">Lazer</option>
+                                    <option value="Contas">Contas</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="txData" class="form-label">Data</label>
+                                <input type="date" class="form-control" id="txData">
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-1"></i> Salvar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/extrato.js"></script>
+
+    <script>
+        // Data atual
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('userAvatar').textContent =
+                (localStorage.getItem('bucksys_user') || 'U').charAt(0).toUpperCase();
+        });
+    </script>
+
+    <script>
+        // 🍪 Cookie Banner - Solução Direta
+        (function () {
+            var banner = document.getElementById('cookieBanner');
+            var btn = document.getElementById('acceptCookies');
+
+            // Se já aceitou antes, esconde
+            if (localStorage.getItem('bucksys_cookies') === 'accepted') {
+                if (banner) banner.style.display = 'none';
+            }
+
+            // Quando clicar no botão
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    localStorage.setItem('bucksys_cookies', 'accepted');
+                    if (banner) banner.style.display = 'none';
+                    console.log('🍪 Cookies aceitos!');
+                });
+
+                // Também permite clicar no banner inteiro (área maior)
+                if (banner) {
+                    banner.style.cursor = 'pointer';
+                    banner.addEventListener('click', function (e) {
+                        if (e.target === banner || e.target.tagName === 'P' || e.target.tagName === 'I') {
+                            localStorage.setItem('bucksys_cookies', 'accepted');
+                            banner.style.display = 'none';
+                            console.log('🍪 Cookies aceitos!');
+                        }
+                    });
+                }
+            }
+
+            console.log('🍪 Cookie banner configurado. Status:', localStorage.getItem('bucksys_cookies'));
+        })();
+    </script>
+</body>
+
+</html>

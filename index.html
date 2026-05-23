@@ -26,7 +26,7 @@
 
             <div class="brand">
 
-                <img src="img/logo.png" alt="Bucksys">
+                <img src="assets/logo.svg" alt="Bucksys">
 
                 <span>
                     Bucksys - Seu dinheiro, sob controle.
@@ -76,7 +76,7 @@
                 </div>
 
 
-                <button onclick="login()">
+                <button0 onclick="login()" class="btn-login">
 
                     Entrar
 
@@ -221,16 +221,25 @@
 
         </div>
 
-        <script>
-
-            function login() {
-
-                alert("Login realizado!")
-
+    <script>
+        function login() {
+            // Pega os valores dos inputs
+            var email = document.querySelector('input[type="email"]').value;
+            var senha = document.querySelector('input[type="password"]').value;
+            
+            // Valida se preencheu
+            if (!email || !senha) {
+                alert('Preencha e-mail e senha!');
+                return;
             }
-
-        </script>
-
+            
+            // Salva o usuário no localStorage
+            localStorage.setItem('bucksys_user', email);
+            
+            // Redireciona para o dashboard
+            window.location.href = 'dashboard.html';
+        }
+    </script>
 </body>
 
 </html>

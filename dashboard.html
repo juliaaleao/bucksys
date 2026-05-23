@@ -83,10 +83,11 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center gap-2" href="#">
+                    <a class="nav-link d-flex align-items-center gap-2" href="extrato.html">
                         <i class="bi bi-calendar3 fs-5"></i> Extrato
                     </a>
                 </li>
+
                 <li class="nav-item">
                     <a class="nav-link d-flex align-items-center gap-2" href="#">
                         <i class="bi bi-pie-chart fs-5"></i> Relatórios
@@ -269,7 +270,7 @@
             <i class="bi bi-speedometer2"></i>
             <span>Dashboard</span>
         </a>
-        <a href="#" class="nav-item">
+        <a href="extrato.html" class="nav-item">
             <i class="bi bi-calendar3"></i>
             <span>Extrato</span>
         </a>
@@ -392,6 +393,14 @@
                     month: 'long', 
                     year: 'numeric' 
                 });
+        });
+    </script>
+
+    <script>
+        // Botão Sair
+        document.getElementById('btnLogout').addEventListener('click', function() {
+            localStorage.removeItem('bucksys_user');
+            window.location.href = 'index.html';
         });
     </script>
 </body>
