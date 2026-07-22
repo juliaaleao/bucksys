@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f7f8f6;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LADO ESQUERDO */
+.left {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    background: #F8FAF8;
+    position: relative;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    top: 30px;
+    left: 40px;
+}
+
+.brand img {
+    width: 45px;
+}
+
+.mini-text {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.login-card {
+    background: white;
+    padding: 35px;
+    margin-top: 30px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.input-box label {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #333;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0 20px;
+    border: none;
+    background: #F1F4F1;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+.input-box input:focus {
+    outline: 2px solid #4F784E;
+    background: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #4F784E;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: #2D5E4C;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+}
+
+.options a {
+    text-decoration: none;
+    color: #4F784E;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+.register {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.85rem;
+}
+
+.register a {
+    color: #2D5E4C;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 0.7rem;
+    color: #aaa;
+    text-align: center;
+}
+
+/* LADO DIREITO */
+.right {
+    width: 50%;
+    padding: 80px;
+    color: white;
+    background: linear-gradient(135deg, #2D5E4C, #13444D);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.right > p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.feature {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.icon {
+    font-size: 1.8rem;
+}
+
+.feature h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.feature p {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.testimonial {
+    margin-top: 50px;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    max-width: 500px;
+}
+
+.quote {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    font-style: italic;
+    opacity: 0.95;
+    margin-bottom: 20px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.user span {
+    display: block;
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 3px;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+    .left, .right {
+        width: 100%;
+        padding: 40px;
+    }
+    .left {
+        justify-content: flex-start;
+        padding-top: 100px;
+    }
+    .right {
+        padding: 40px;
+    }
+    .brand {
+        top: 20px;
+        left: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .left, .right {
+        padding: 20px;
+    }
+    .login-card {
+        padding: 20px;
+    }
+    .right h1 {
+        font-size: 1.5rem;
+    }
+    .testimonial {
+        padding: 15px;
+    }
+}
+/* Estilo para texto informativo (esqueci senha, etc.) */
+.info-text {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+/* Pequeno ajuste para formulário de cadastro (mais campos) */
+.login-card .input-box:last-child input {
+    margin-bottom: 10px;
+}

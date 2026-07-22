@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuckSys - Recuperar senha</title>
+    
+    <!-- Mesmo CSS do login -->
+    <link rel="stylesheet" href="css/login.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LADO ESQUERDO -->
+    <div class="left">
+        <div class="brand">
+            <img src="assets/img/logo.PNG" alt="BuckSys">
+            <span>BuckSys - Seu dinheiro, sob controle.</span>
+        </div>
+        <p class="mini-text">Recupere o acesso à sua conta</p>
+        
+        <div class="login-card">
+            <div class="info-text">
+                Digite seu e-mail cadastrado. Enviaremos um link para redefinir sua senha.
+            </div>
+            <div class="input-box">
+                <label>E-mail</label>
+                <input type="email" id="emailRecuperar" placeholder="seu@email.com">
+            </div>
+            <button onclick="enviarLink()">Enviar link de recuperação</button>
+            <div class="register" style="margin-top: 20px;">
+                <a href="login.html">← Voltar para o login</a>
+            </div>
+        </div>
+        <div class="footer">Termos • Privacidade</div>
+    </div>
+
+    <!-- LADO DIREITO -->
+    <div class="right">
+        <h1>Não se preocupe,<br>vamos recuperar seu acesso.</h1>
+        <p>Você receberá um e-mail com instruções seguras para criar uma nova senha.</p>
+        <div class="feature">
+            <div class="icon">🔒</div>
+            <div>
+                <h3>Segurança em primeiro lugar</h3>
+                <p>Seus dados permanecem protegidos durante todo o processo.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function enviarLink() {
+        const email = document.getElementById('emailRecuperar').value.trim();
+        
+        if (!email) {
+            alert("Por favor, digite seu e-mail.");
+            return;
+        }
+        
+        // Simulação de envio (em produção, chamaria uma API)
+        alert(`Um link de recuperação foi enviado para ${email} (simulação).`);
+        
+        // Redireciona para o login após 2 segundos
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>

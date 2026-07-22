@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuckSys - Cadastro</title>
+    
+    <!-- Usando o mesmo CSS do login -->
+    <link rel="stylesheet" href="css/login.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <div class="left">
+        <div class="brand">
+            <img src="assets/img/logo.png" alt="BuckSys">
+            <span>BuckSys - Seu dinheiro, sob controle.</span>
+        </div>
+        <p class="mini-text">Crie sua conta gratuitamente</p>
+        
+        <div class="login-card">
+            <div class="input-box">
+                <label>Nome completo</label>
+                <input type="text" id="nomeCadastro" placeholder="Seu nome">
+            </div>
+            <div class="input-box">
+                <label>E-mail</label>
+                <input type="email" id="emailCadastro" placeholder="seu@email.com">
+            </div>
+            <div class="input-box">
+                <label>Senha</label>
+                <input type="password" id="senhaCadastro" placeholder="********">
+            </div>
+            <div class="input-box">
+                <label>Confirmar senha</label>
+                <input type="password" id="confirmaSenha" placeholder="********">
+            </div>
+            <button onclick="cadastrar()">Criar conta</button>
+            <div class="register">
+                Já tem uma conta? <a href="login.html">Faça login</a>
+            </div>
+        </div>
+        <div class="footer">Termos • Privacidade</div>
+    </div>
+    <div class="right">
+        <h1>Organize suas finanças.<br>Simplifique sua vida.</h1>
+        <p>Controle total sobre receitas, despesas e investimentos em uma única plataforma.</p>
+        <div class="feature">
+            <div class="icon">📈</div>
+            <div><h3>Análises em tempo real</h3><p>Acompanhe gastos com gráficos inteligentes.</p></div>
+        </div>
+        <div class="feature">
+            <div class="icon">🛡️</div>
+            <div><h3>Segurança garantida</h3><p>Seus dados protegidos com criptografia.</p></div>
+        </div>
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <div><h3>Metas inteligentes</h3><p>Planeje seus objetivos financeiros.</p></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function cadastrar() {
+        const nome = document.getElementById('nomeCadastro').value.trim();
+        const email = document.getElementById('emailCadastro').value.trim();
+        const senha = document.getElementById('senhaCadastro').value.trim();
+        const confirma = document.getElementById('confirmaSenha').value.trim();
+
+        // Validações
+        if (!nome || !email || !senha || !confirma) {
+            alert("❌ Preencha todos os campos.");
+            return;
+        }
+
+        // Validação básica de e-mail
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert("❌ Digite um e-mail válido.");
+            return;
+        }
+
+        if (senha.length < 4) {
+            alert("❌ A senha deve ter pelo menos 4 caracteres.");
+            return;
+        }
+
+        if (senha !== confirma) {
+            alert("❌ As senhas não coincidem.");
+            return;
+        }
+
+        // Simulação de cadastro (salvar no localStorage)
+        const usuario = {
+            nome: nome,
+            email: email,
+            senha: senha, // NUNCA guarde senha assim em produção! Apenas para simulação.
+            dataCadastro: new Date().toISOString()
+        };
+
+        localStorage.setItem("bucksys_user", JSON.stringify(usuario));
+        alert("✅ Cadastro realizado com sucesso! Você será redirecionado para o login.");
+        
+        // Redireciona para a página de login
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

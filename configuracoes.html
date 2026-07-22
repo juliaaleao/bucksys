@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuckSys - Configurações</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- css especifico conigurações-->
+         <link rel="stylesheet" href="css/configuracoes.css">
+
+
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- 📱 NAVBAR SUPERIOR (PADRÃO)                  -->
+    <!-- ============================================ -->
+    <nav class="navbar navbar-top navbar-expand-lg fixed-top" role="navigation" aria-label="Navegação principal">
+        <div class="container-fluid">
+            <button class="btn d-lg-none me-2" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+
+            <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html" aria-label="BuckSys - Página inicial">
+                <i class="bi bi-cash-coin fs-3"></i>
+                BuckSys
+            </a>
+
+            <div class="d-flex align-items-center gap-3 ms-auto">
+                <button class="btn btn-outline-success btn-sm d-none d-md-flex align-items-center gap-1" 
+                        data-bs-toggle="modal" data-bs-target="#modalTransacao"
+                        aria-label="Adicionar nova transação">
+                    <i class="bi bi-plus-lg"></i> Nova Transação
+                </button>
+
+     <div class="dropdown">
+    <button class="user-avatar dropdown-toggle" type="button" data-bs-toggle="dropdown" 
+            aria-expanded="false" aria-label="Menu do usuário">
+        <span id="userAvatar">U</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-person"></i> Perfil</a></li>
+        <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear"></i> Configurações</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button class="dropdown-item text-danger" id="btnLogout"><i class="bi bi-box-arrow-right"></i> Sair</button></li>
+    </ul>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- 📋 SIDEBAR (DESKTOP) - PADRÃO                -->
+    <!-- ============================================ -->
+    <aside id="sidebar" class="sidebar d-lg-block" role="navigation" aria-label="Menu lateral">
+        <div class="pt-5 mt-4 px-3">
+            <ul class="nav flex-column gap-2">
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="dashboard.html">
+                        <i class="bi bi-speedometer2 fs-5"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="#" data-bs-toggle="modal" data-bs-target="#modalTransacao">
+                        <i class="bi bi-plus-circle fs-5"></i> Nova Transação
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="extrato.html">
+                        <i class="bi bi-calendar3 fs-5"></i> Extrato
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="metas.html">
+                        <i class="bi bi-flag fs-5"></i> Metas
+                    </a>
+                </li>
+                <li class="nav-item mt-4">
+                    <a class="nav-link active d-flex align-items-center gap-2" href="configuracoes.html">
+                        <i class="bi bi-gear fs-5"></i> Configurações
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- ============================================ -->
+    <!-- 📄 CONTEÚDO PRINCIPAL (CONFIGURAÇÕES)        -->
+    <!-- ============================================ -->
+    <main class="main-content">
+        <div class="container-fluid px-4 pt-5 mt-3">
+
+            <!-- Cabeçalho -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                <div>
+                    <h1 class="fw-bold mb-1 text-dark">Configurações</h1>
+<p class="text-muted">Gerencie seus dados e preferências</p>
+                </div>
+            </div>
+
+            <!-- Perfil -->
+            <div class="config-section">
+                <div class="config-title">
+                    <i class="bi bi-person-circle"></i> Perfil
+                </div>
+                <div class="row align-items-end">
+                    <div class="col-md-2 text-center mb-3">
+                        <div class="avatar-preview mx-auto" id="avatarPreview">U</div>
+                        <button class="btn btn-sm btn-outline-secondary mt-2" id="btnAlterarFoto" disabled>Alterar foto</button>
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label">Nome completo</label>
+                        <input type="text" class="form-control" id="configNome" placeholder="Seu nome">
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="configEmail" placeholder="seu@email.com">
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-primary" id="salvarPerfil">Salvar alterações</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segurança -->
+            <div class="config-section">
+                <div class="config-title">
+                    <i class="bi bi-shield-lock"></i> Segurança
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Senha atual</label>
+                        <input type="password" class="form-control" id="senhaAtual" placeholder="••••••">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nova senha</label>
+                        <input type="password" class="form-control" id="novaSenha" placeholder="••••••">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Confirmar nova senha</label>
+                        <input type="password" class="form-control" id="confirmaNovaSenha" placeholder="••••••">
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-outline-primary" id="alterarSenha">Alterar senha</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notificações -->
+            <div class="config-section">
+                <div class="config-title">
+                    <i class="bi bi-bell"></i> Notificações
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="notifEmail" checked>
+                    <label class="form-check-label" for="notifEmail">Receber alertas por e-mail</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="notifMeta">
+                    <label class="form-check-label" for="notifMeta">Lembretes de metas</label>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- 📱 NAVBAR INFERIOR (MOBILE) - PADRÃO         -->
+    <!-- ============================================ -->
+    <nav class="mobile-nav" role="navigation" aria-label="Navegação mobile">
+        <a href="dashboard.html" class="nav-item">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-bs-toggle="modal" data-bs-target="#modalTransacao">
+            <i class="bi bi-plus-circle"></i>
+            <span>Nova</span>
+        </a>
+        <a href="extrato.html" class="nav-item">
+            <i class="bi bi-calendar3"></i>
+            <span>Extrato</span>
+        </a>
+        <a href="metas.html" class="nav-item">
+            <i class="bi bi-flag"></i>
+            <span>Metas</span>
+        </a>
+        <a href="configuracoes.html" class="nav-item active">
+            <i class="bi bi-gear"></i>
+            <span>Ajustes</span>
+        </a>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- ➕ MODAL NOVA TRANSAÇÃO (necessário)         -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="modalTransacao" tabindex="-1" aria-labelledby="modalTransacaoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTransacaoLabel">
+                        <i class="bi bi-plus-circle me-2"></i>Nova Transação
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <form id="formTransacao" onsubmit="event.preventDefault(); alert('Função salvar transação em desenvolvimento');">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="txDescricao" class="form-label">Descrição *</label>
+                            <input type="text" class="form-control" id="txDescricao" placeholder="Ex: Salário, Aluguel..." required>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-7">
+                                <label for="txValor" class="form-label">Valor (R$) *</label>
+                                <input type="number" class="form-control" id="txValor" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="col-5">
+                                <label for="txTipo" class="form-label">Tipo *</label>
+                                <select class="form-select" id="txTipo" required>
+                                    <option value="" disabled selected>Selecione...</option>
+                                    <option value="receita">Receita</option>
+                                    <option value="despesa">Despesa</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txCategoria" class="form-label">Categoria *</label>
+                            <select class="form-select" id="txCategoria" required>
+                                <option value="" disabled selected>Selecione...</option>
+                                <option value="Trabalho">Trabalho</option>
+                                <option value="Extra">Renda Extra</option>
+                                <option value="Moradia">Moradia</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Educação">Educação</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Contas">Contas</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txData" class="form-label">Data</label>
+                            <input type="date" class="form-control" id="txData">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ==================== PROTEÇÃO DE ACESSO ====================
+        if (!localStorage.getItem('bucksys_user')) {
+            window.location.href = "login.html";
+        }
+
+        // ==================== CARREGAR DADOS DO USUÁRIO ====================
+        const userData = JSON.parse(localStorage.getItem('bucksys_user') || '{"nome":"Usuário","email":"usuario@exemplo.com"}');
+        document.getElementById("configNome").value = userData.nome || "";
+        document.getElementById("configEmail").value = userData.email || "";
+        document.getElementById("userAvatar").innerText = (userData.nome?.charAt(0) || "U").toUpperCase();
+        document.getElementById("avatarPreview").innerText = (userData.nome?.charAt(0) || "U").toUpperCase();
+
+        // ==================== SALVAR PERFIL ====================
+        document.getElementById("salvarPerfil").onclick = () => {
+            userData.nome = document.getElementById("configNome").value;
+            userData.email = document.getElementById("configEmail").value;
+            localStorage.setItem("bucksys_user", JSON.stringify(userData));
+            alert("Perfil atualizado com sucesso!");
+            location.reload();
+        };
+
+        // ==================== ALTERAR SENHA ====================
+        document.getElementById("alterarSenha").onclick = () => {
+            const atual = document.getElementById("senhaAtual").value;
+            const nova = document.getElementById("novaSenha").value;
+            const confirma = document.getElementById("confirmaNovaSenha").value;
+            if (!atual || !nova || !confirma) return alert("Preencha todos os campos de senha.");
+            if (nova !== confirma) return alert("Nova senha e confirmação não coincidem.");
+            // Aqui poderia validar a senha atual com o backend
+            alert("Senha alterada com sucesso! (simulação)");
+            document.getElementById("senhaAtual").value = "";
+            document.getElementById("novaSenha").value = "";
+            document.getElementById("confirmaNovaSenha").value = "";
+        };
+
+        // ==================== LOGOUT ====================
+        document.getElementById("btnLogout").onclick = () => {
+            if (confirm("Tem certeza que deseja sair?")) {
+                localStorage.removeItem("bucksys_user");
+                window.location.href = "login.html";
+            }
+        };
+
+        // ==================== MENU MOBILE TOGGLE ====================
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('show');
+                const expanded = sidebar.classList.contains('show');
+                menuToggle.setAttribute('aria-expanded', expanded);
+            });
+            document.addEventListener('click', (event) => {
+                const isMobile = window.innerWidth <= 991;
+                if (isMobile && sidebar.classList.contains('show')) {
+                    const isInside = sidebar.contains(event.target);
+                    const isToggle = menuToggle.contains(event.target);
+                    if (!isInside && !isToggle) {
+                        sidebar.classList.remove('show');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+        }
+
+        // Data atual para o modal de transação (opcional)
+        const hoje = new Date().toISOString().split('T')[0];
+        const dataInput = document.getElementById('txData');
+        if (dataInput && !dataInput.value) dataInput.value = hoje;
+    </script>
+</body>
+</html>

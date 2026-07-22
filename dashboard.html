@@ -17,9 +17,15 @@
     
     <!-- Seu CSS -->
     <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Seus scripts de gráficos (ajuste os caminhos conforme necessário) -->
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard.js"></script>
 </head>
 <body>
-    
+
     <!-- ============================================ -->
     <!-- 🍪 COOKIE BANNER (LGPD)                      -->
     <!-- ============================================ -->
@@ -30,50 +36,50 @@
     </div>
 
     <!-- ============================================ -->
-    <!-- 📱 NAVBAR SUPERIOR                            -->
+    <!-- 📱 NAVBAR SUPERIOR (PADRÃO DO PROJETO)       -->
     <!-- ============================================ -->
     <nav class="navbar navbar-top navbar-expand-lg fixed-top" role="navigation" aria-label="Navegação principal">
         <div class="container-fluid">
             <button class="btn d-lg-none me-2" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
-                <i class="bi bi-list fs-4 text-white"></i>
+                <i class="bi bi-list fs-4"></i>
             </button>
             
-            <a class="navbar-brand d-flex align-items-center gap-2" href="#" aria-label="BuckSys - Página inicial">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html" aria-label="BuckSys - Página inicial">
                 <i class="bi bi-cash-coin fs-3"></i>
                 BuckSys
             </a>
             
             <div class="d-flex align-items-center gap-3 ms-auto">
-                <button class="btn btn-outline-light btn-sm d-none d-md-flex align-items-center gap-1" 
+                <button class="btn btn-outline-success btn-sm d-none d-md-flex align-items-center gap-1" 
                         data-bs-toggle="modal" data-bs-target="#modalTransacao"
                         aria-label="Adicionar nova transação">
                     <i class="bi bi-plus-lg"></i> Nova Transação
                 </button>
                 
                 <div class="dropdown">
-                    <button class="user-avatar dropdown-toggle" type="button" data-bs-toggle="dropdown" 
-                            aria-expanded="false" aria-label="Menu do usuário">
-                        <span id="userAvatar">U</span>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Perfil</a></li>
-                        <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Configurações</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><button class="dropdown-item text-danger" id="btnLogout"><i class="bi bi-box-arrow-right"></i> Sair</button></li>
-                    </ul>
-                </div>
+    <button class="user-avatar dropdown-toggle" type="button" data-bs-toggle="dropdown" 
+            aria-expanded="false" aria-label="Menu do usuário">
+        <span id="userAvatar">U</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-person"></i> Perfil</a></li>
+        <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear"></i> Configurações</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button class="dropdown-item text-danger" id="btnLogout"><i class="bi bi-box-arrow-right"></i> Sair</button></li>
+    </ul>
+</div>
             </div>
         </div>
     </nav>
 
     <!-- ============================================ -->
-    <!-- 📋 SIDEBAR (DESKTOP)                          -->
+    <!-- 📋 SIDEBAR (DESKTOP) - PADRÃO                -->
     <!-- ============================================ -->
     <aside id="sidebar" class="sidebar d-lg-block" role="navigation" aria-label="Menu lateral">
         <div class="pt-5 mt-4 px-3">
             <ul class="nav flex-column gap-2">
                 <li class="nav-item">
-                    <a class="nav-link active d-flex align-items-center gap-2" href="#" aria-current="page">
+                    <a class="nav-link active d-flex align-items-center gap-2" href="dashboard.html" aria-current="page">
                         <i class="bi bi-speedometer2 fs-5"></i> Dashboard
                     </a>
                 </li>
@@ -87,19 +93,13 @@
                         <i class="bi bi-calendar3 fs-5"></i> Extrato
                     </a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center gap-2" href="#">
-                        <i class="bi bi-pie-chart fs-5"></i> Relatórios
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center gap-2" href="#">
-                        <i class="bi bi-tag fs-5"></i> Categorias
+                    <a class="nav-link d-flex align-items-center gap-2" href="metas.html">
+                        <i class="bi bi-flag fs-5"></i> Metas
                     </a>
                 </li>
                 <li class="nav-item mt-4">
-                    <a class="nav-link d-flex align-items-center gap-2" href="#">
+                    <a class="nav-link d-flex align-items-center gap-2" href="configuracoes.html">
                         <i class="bi bi-gear fs-5"></i> Configurações
                     </a>
                 </li>
@@ -108,299 +108,172 @@
     </aside>
 
     <!-- ============================================ -->
-    <!-- 📊 CONTEÚDO PRINCIPAL                        -->
+    <!-- 📊 CONTEÚDO PRINCIPAL (DASHBOARD)            -->
     <!-- ============================================ -->
     <main class="main-content" role="main" aria-label="Dashboard principal">
         <div class="container-fluid px-4">
             
             <!-- Título + Data -->
-            <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 pt-5 mt-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 pt-5 mt-3">
                 <div>
-                    <h1 class="text-white-fw-bold-mb-1">Dashboard</h1>
-                    <p class="text-white-50-mb-0" id="currentDate"></p>
+                    <h1 class="fw-bold mb-1 text-dark">Dashboard</h1>
+                    <p class="text-muted mb-0" id="currentDate"></p>
                 </div>
+                <!-- Botão FAB mobile (aparece só em telas pequenas) -->
                 <button class="btn btn-primary d-md-none rounded-circle p-3" 
                         data-bs-toggle="modal" data-bs-target="#modalTransacao"
                         aria-label="Adicionar nova transação"
                         style="width: 56px; height: 56px; position: fixed; bottom: 100px; right: 20px; z-index: 999;">
                     <i class="bi bi-plus-lg fs-4"></i>
                 </button>
-            </header>
+            </div>
             
-            <!-- ============================================ -->
-            <!-- CARDS DE RESUMO                              -->
-            <!-- ============================================ -->
-            <section class="row g-4 mb-4" aria-label="Resumo financeiro">
-                <!-- Receitas -->
+            <!-- Cards de resumo (mantém o original) -->
+            <div class="row g-4 mb-4">
                 <div class="col-12 col-md-4">
                     <article class="summary-card">
-                        <div class="icon-wrapper icon-receita">
-                            <i class="bi bi-arrow-up-circle"></i>
-                        </div>
+                        <div class="icon-wrapper icon-receita"><i class="bi bi-arrow-up-circle"></i></div>
                         <p class="card-label">Total Receitas</p>
                         <p class="card-value" id="totalReceitas">R$ 0,00</p>
-                        <span class="card-trend trend-up">
-                            <i class="bi bi-arrow-up-short"></i> Este mês
-                        </span>
+                        <span class="card-trend trend-up"><i class="bi bi-arrow-up-short"></i> Este mês</span>
                     </article>
                 </div>
-                
-                <!-- Despesas -->
                 <div class="col-12 col-md-4">
                     <article class="summary-card">
-                        <div class="icon-wrapper icon-despesa">
-                            <i class="bi bi-arrow-down-circle"></i>
-                        </div>
+                        <div class="icon-wrapper icon-despesa"><i class="bi bi-arrow-down-circle"></i></div>
                         <p class="card-label">Total Despesas</p>
                         <p class="card-value" id="totalDespesas">R$ 0,00</p>
-                        <span class="card-trend trend-down">
-                            <i class="bi bi-arrow-down-short"></i> Este mês
-                        </span>
+                        <span class="card-trend trend-down"><i class="bi bi-arrow-down-short"></i> Este mês</span>
                     </article>
                 </div>
-                
-                <!-- Saldo -->
                 <div class="col-12 col-md-4">
                     <article class="summary-card">
-                        <div class="icon-wrapper icon-saldo">
-                            <i class="bi bi-wallet2"></i>
-                        </div>
+                        <div class="icon-wrapper icon-saldo"><i class="bi bi-wallet2"></i></div>
                         <p class="card-label">Saldo Total</p>
                         <p class="card-value" id="saldoTotal">R$ 0,00</p>
-                        <span id="trendSaldo" class="card-trend trend-up">
-                            <i class="bi bi-arrow-up-short"></i> Positivo
-                        </span>
+                        <span id="trendSaldo" class="card-trend trend-up"><i class="bi bi-arrow-up-short"></i> Positivo</span>
                     </article>
                 </div>
-            </section>
+            </div>
             
-            <!-- ============================================ -->
-            <!-- GRÁFICOS                                     -->
-            <!-- ============================================ -->
-            <section class="row g-4 mb-4" aria-label="Gráficos financeiros">
-                <!-- Fluxo Mensal (Barras) -->
+            <!-- Gráficos -->
+            <div class="row g-4 mb-4">
                 <div class="col-12 col-lg-8">
                     <div class="chart-card h-100">
                         <div class="chart-header">
-                            <h2 class="chart-title">
-                                <i class="bi bi-graph-up me-2"></i>Fluxo Financeiro
-                            </h2>
-                            <div class="chart-filter" role="group" aria-label="Filtrar período">
+                            <h2 class="chart-title"><i class="bi bi-graph-up me-2"></i>Fluxo Financeiro</h2>
+                            <div class="chart-filter">
                                 <button class="btn active" data-period="mes">Mês</button>
                                 <button class="btn" data-period="trimestre">Trimestre</button>
                                 <button class="btn" data-period="ano">Ano</button>
                             </div>
                         </div>
-                        <div style="height: 300px; position: relative;">
-                            <canvas id="graficoFluxo" aria-label="Gráfico de barras do fluxo financeiro mensal"></canvas>
-                        </div>
+                        <div style="height: 300px;"><canvas id="graficoFluxo"></canvas></div>
                     </div>
                 </div>
-                
-                <!-- Gastos por Categoria (Donut) -->
                 <div class="col-12 col-lg-4">
                     <div class="chart-card h-100">
-                        <div class="chart-header">
-                            <h2 class="chart-title">
-                                <i class="bi bi-pie-chart me-2"></i>Gastos
-                            </h2>
-                        </div>
-                        <div style="height: 300px; position: relative;">
-                            <canvas id="graficoCategorias" aria-label="Gráfico de rosca dos gastos por categoria"></canvas>
-                        </div>
+                        <div class="chart-header"><h2 class="chart-title"><i class="bi bi-pie-chart me-2"></i>Gastos</h2></div>
+                        <div style="height: 300px;"><canvas id="graficoCategorias"></canvas></div>
                     </div>
                 </div>
-            </section>
+            </div>
             
-            <!-- ============================================ -->
-            <!-- FILTROS E TABELA                             -->
-            <!-- ============================================ -->
-            <section aria-label="Transações financeiras">
-                <div class="table-card">
-                    <!-- Cabeçalho com Filtros -->
-                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-                        <h2 class="text-white fw-bold fs-5 mb-0">
-                            <i class="bi bi-list-ul me-2"></i>Transações
-                        </h2>
-                        
-                        <div class="filters-bar">
-                            <!-- Busca -->
-                            <div class="search-box">
-                                <i class="bi bi-search"></i>
-                                <input type="text" id="searchTransaction" 
-                                       placeholder="Buscar transação..." 
-                                       aria-label="Buscar transação por nome">
-                            </div>
-                            
-                            <!-- Filtro Categoria -->
-                            <select id="filterCategory" class="filter-select" aria-label="Filtrar por categoria">
-                                <option value="">Todas categorias</option>
-                            </select>
+            <!-- Tabela de transações -->
+            <div class="table-card">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <h2 class="text-white fw-bold fs-5 mb-0"><i class="bi bi-list-ul me-2"></i>Transações</h2>
+                    <div class="filters-bar">
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="searchTransaction" placeholder="Buscar transação...">
                         </div>
-                    </div>
-                    
-                    <!-- Tabela -->
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle" aria-label="Lista de transações">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Descrição</th>
-                                    <th scope="col">Tipo</th>
-                                    <th scope="col">Data</th>
-                                    <th scope="col">Valor</th>
-                                    <th scope="col">Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody id="transactionsBody">
-                                <!-- Preenchido via JS -->
-                            </tbody>
-                        </table>
+                        <select id="filterCategory" class="filter-select">
+                            <option value="">Todas categorias</option>
+                        </select>
                     </div>
                 </div>
-            </section>
-            
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead><tr><th>Descrição</th><th>Tipo</th><th>Data</th><th>Valor</th><th>Ações</th></tr></thead>
+                        <tbody id="transactionsBody"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </main>
 
     <!-- ============================================ -->
-    <!-- 📱 NAVBAR INFERIOR (MOBILE)                  -->
+    <!-- 📱 NAVBAR INFERIOR (MOBILE) - PADRÃO         -->
     <!-- ============================================ -->
     <nav class="mobile-nav" role="navigation" aria-label="Navegação mobile">
-        <a href="#" class="nav-item active" aria-current="page">
-            <i class="bi bi-speedometer2"></i>
-            <span>Dashboard</span>
-        </a>
-        <a href="extrato.html" class="nav-item">
-            <i class="bi bi-calendar3"></i>
-            <span>Extrato</span>
-        </a>
-        <button class="btn-add" data-bs-toggle="modal" data-bs-target="#modalTransacao" 
-                aria-label="Adicionar nova transação">
-            <i class="bi bi-plus-lg"></i>
-        </button>
-        <a href="#" class="nav-item">
-            <i class="bi bi-pie-chart"></i>
-            <span>Relatórios</span>
-        </a>
-        <a href="#" class="nav-item">
-            <i class="bi bi-gear"></i>
-            <span>Ajustes</span>
-        </a>
+        <a href="dashboard.html" class="nav-item active"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+        <a href="#" class="nav-item" data-bs-toggle="modal" data-bs-target="#modalTransacao"><i class="bi bi-plus-circle"></i><span>Nova</span></a>
+        <a href="extrato.html" class="nav-item"><i class="bi bi-calendar3"></i><span>Extrato</span></a>
+        <a href="metas.html" class="nav-item"><i class="bi bi-flag"></i><span>Metas</span></a>
+        <a href="configuracoes.html" class="nav-item"><i class="bi bi-gear"></i><span>Ajustes</span></a>
     </nav>
 
     <!-- ============================================ -->
-    <!-- ➕ MODAL NOVA TRANSAÇÃO                       -->
+    <!-- ➕ MODAL NOVA TRANSAÇÃO (PADRÃO)              -->
     <!-- ============================================ -->
-    <div class="modal fade" id="modalTransacao" tabindex="-1" 
-         aria-labelledby="modalTransacaoLabel" aria-hidden="true">
+    <div class="modal fade" id="modalTransacao" tabindex="-1" aria-labelledby="modalTransacaoLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalTransacaoLabel">
-                        <i class="bi bi-plus-circle me-2"></i>Nova Transação
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" 
-                            aria-label="Fechar modal"></button>
+                    <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>Nova Transação</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                
-                <form id="formTransacao" aria-label="Formulário de nova transação">
+                <form id="formTransacao">
                     <div class="modal-body">
-                        <!-- Descrição -->
-                        <div class="mb-3">
-                            <label for="txDescricao" class="form-label">Descrição *</label>
-                            <input type="text" class="form-control" id="txDescricao" 
-                                   placeholder="Ex: Salário, Aluguel, Mercado..." 
-                                   required aria-required="true">
-                        </div>
-                        
-                        <!-- Valor e Tipo lado a lado -->
+                        <div class="mb-3"><label for="txDescricao" class="form-label">Descrição *</label><input type="text" class="form-control" id="txDescricao" required></div>
                         <div class="row g-3 mb-3">
-                            <div class="col-7">
-                                <label for="txValor" class="form-label">Valor (R$) *</label>
-                                <input type="number" class="form-control" id="txValor" 
-                                       placeholder="0,00" step="0.01" min="0.01" 
-                                       required aria-required="true">
-                            </div>
-                            <div class="col-5">
-                                <label for="txTipo" class="form-label">Tipo *</label>
-                                <select class="form-select" id="txTipo" required aria-required="true">
-                                    <option value="" selected disabled>Selecione...</option>
-                                    <option value="receita">Receita</option>
-                                    <option value="despesa">Despesa</option>
-                                </select>
-                            </div>
+                            <div class="col-7"><label class="form-label">Valor (R$)</label><input type="number" class="form-control" id="txValor" step="0.01" required></div>
+                            <div class="col-5"><label class="form-label">Tipo</label><select class="form-select" id="txTipo" required><option value="" disabled selected>Selecione</option><option value="receita">Receita</option><option value="despesa">Despesa</option></select></div>
                         </div>
-                        
-                        <!-- Categoria -->
-                        <div class="mb-3">
-                            <label for="txCategoria" class="form-label">Categoria *</label>
-                            <select class="form-select" id="txCategoria" required aria-required="true">
-                                <option value="" selected disabled>Selecione...</option>
-                                <option value="Trabalho">Trabalho</option>
-                                <option value="Extra">Renda Extra</option>
-                                <option value="Moradia">Moradia</option>
-                                <option value="Alimentação">Alimentação</option>
-                                <option value="Transporte">Transporte</option>
-                                <option value="Saúde">Saúde</option>
-                                <option value="Educação">Educação</option>
-                                <option value="Lazer">Lazer</option>
-                                <option value="Contas">Contas</option>
-                                <option value="Outros">Outros</option>
-                            </select>
-                        </div>
-                        
-                        <!-- Data -->
-                        <div class="mb-3">
-                            <label for="txData" class="form-label">Data</label>
-                            <input type="date" class="form-control" id="txData">
-                        </div>
+                        <div class="mb-3"><label class="form-label">Categoria</label><select class="form-select" id="txCategoria" required>...</select></div>
+                        <div class="mb-3"><label class="form-label">Data</label><input type="date" class="form-control" id="txData"></div>
                     </div>
-                    
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">
-                            Cancelar
-                        </button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-check-lg me-1"></i> Salvar Transação
-                        </button>
-                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Salvar</button></div>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- ============================================ -->
-    <!-- SCRIPTS                                      -->
-    <!-- ============================================ -->
-    <!-- Bootstrap JS -->
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    
-    <!-- Módulos BuckSys -->
-    <script src="js/charts.js"></script>
-    <script src="js/dashboard.js"></script>
-    
-    <!-- Data atual -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const hoje = new Date();
-            document.getElementById('currentDate').textContent = 
-                hoje.toLocaleDateString('pt-BR', { 
-                    weekday: 'long', 
-                    day: 'numeric', 
-                    month: 'long', 
-                    year: 'numeric' 
-                });
-        });
-    </script>
+        // Proteção de acesso
+        if (!localStorage.getItem('bucksys_user')) window.location.href = "login.html";
 
-    <script>
-        // Botão Sair
-        document.getElementById('btnLogout').addEventListener('click', function() {
-            localStorage.removeItem('bucksys_user');
-            window.location.href = 'index.html';
+        // Carregar dados do usuário
+        const user = JSON.parse(localStorage.getItem('bucksys_user') || '{"nome":"Usuário"}');
+        document.getElementById('userAvatar').innerText = user.nome.charAt(0).toUpperCase();
+
+        // Data atual
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+        // Menu mobile toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener('click', () => sidebar.classList.toggle('show'));
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 991 && sidebar.classList.contains('show') && !sidebar.contains(e.target) && !menuToggle.contains(e.target))
+                    sidebar.classList.remove('show');
+            });
+        }
+
+        // Logout
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            if (confirm('Sair?')) { localStorage.removeItem('bucksys_user'); window.location.href = 'login.html'; }
+        });
+
+        // Cookie banner
+        if (!localStorage.getItem('bucksys_cookies')) document.getElementById('cookieBanner').style.display = 'flex';
+        document.getElementById('acceptCookies')?.addEventListener('click', () => {
+            localStorage.setItem('bucksys_cookies', 'accepted');
+            document.getElementById('cookieBanner').style.display = 'none';
         });
     </script>
 </body>

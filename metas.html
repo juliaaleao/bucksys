@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuckSys | Metas</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS (OBRIGATÓRIO) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- CSS Global do amigo -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Seu CSS específico de metas -->
+    <link rel="stylesheet" href="css/metas.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- 📱 NAVBAR SUPERIOR                            -->
+    <!-- ============================================ -->
+    <nav class="navbar navbar-top navbar-expand-lg fixed-top" role="navigation" aria-label="Navegação principal">
+        <div class="container-fluid">
+            <button class="btn d-lg-none me-2" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+            
+            <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html" aria-label="BuckSys - Página inicial">
+                <i class="bi bi-cash-coin fs-3"></i>
+                BuckSys
+            </a>
+            
+            <div class="d-flex align-items-center gap-3 ms-auto">
+                <button class="btn btn-outline-success btn-sm d-none d-md-flex align-items-center gap-1" 
+                        data-bs-toggle="modal" data-bs-target="#modalTransacao"
+                        aria-label="Adicionar nova transação">
+                    <i class="bi bi-plus-lg"></i> Nova Transação
+                </button>
+                
+                <div class="dropdown">
+    <button class="user-avatar dropdown-toggle" type="button" data-bs-toggle="dropdown" 
+            aria-expanded="false" aria-label="Menu do usuário">
+        <span id="userAvatar">U</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-person"></i> Perfil</a></li>
+        <li><a class="dropdown-item" href="configuracoes.html"><i class="bi bi-gear"></i> Configurações</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button class="dropdown-item text-danger" id="btnLogout"><i class="bi bi-box-arrow-right"></i> Sair</button></li>
+    </ul>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- 📋 SIDEBAR (DESKTOP)                          -->
+    <!-- ============================================ -->
+    <aside id="sidebar" class="sidebar d-lg-block" role="navigation" aria-label="Menu lateral">
+        <div class="pt-5 mt-4 px-3">
+            <ul class="nav flex-column gap-2">
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="dashboard.html">
+                        <i class="bi bi-speedometer2 fs-5"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="#" data-bs-toggle="modal" data-bs-target="#modalTransacao">
+                        <i class="bi bi-plus-circle fs-5"></i> Nova Transação
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="extrato.html">
+                        <i class="bi bi-calendar3 fs-5"></i> Extrato
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active d-flex align-items-center gap-2" href="metas.html">
+                        <i class="bi bi-flag fs-5"></i> Metas
+                    </a>
+                </li>
+                <li class="nav-item mt-4">
+                    <a class="nav-link d-flex align-items-center gap-2" href="configuracoes.html">
+                        <i class="bi bi-gear fs-5"></i> Configurações
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- ============================================ -->
+    <!-- 📄 CONTEÚDO PRINCIPAL (PADRÃO DASHBOARD)      -->
+    <!-- ============================================ -->
+    <main class="main-content">
+        <div class="container-fluid px-4">
+            
+            <!-- Header da Página (igual ao dashboard) -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 pt-5 mt-3">
+                <div>
+                    <h1 class="fw-bold mb-1 text-dark">Minhas Metas</h1>
+<p class="text-muted">Organize seus objetivos financeiros e acompanhe seu progresso</p>
+                </div>
+                <button class="btn btn-primary" id="btnNovaMeta">
+                    <i class="bi bi-plus-lg"></i> Nova Meta
+                </button>
+            </div>
+
+            <!-- Grid de Metas -->
+            <div class="metas-grid">
+                
+                <!-- Meta 1 - Viagem Europa -->
+                <div class="meta-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="bi bi-airplane-fill"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Viagem Europa ✈️</h3>
+                    <div class="card-info">
+                        <div class="info-line">
+                            <span class="label">Guardado</span>
+                            <span class="value green">R$ 2.500</span>
+                        </div>
+                        <div class="info-line">
+                            <span class="label">Meta total</span>
+                            <span class="value">R$ 5.000</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill" style="width: 50%"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="badge">50% concluído</span>
+                        <span class="remaining">Faltam R$ 2.500</span>
+                    </div>
+                </div>
+
+                <!-- Meta 2 - Notebook Gamer -->
+                <div class="meta-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="bi bi-laptop-fill"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Notebook Gamer 💻</h3>
+                    <div class="card-info">
+                        <div class="info-line">
+                            <span class="label">Guardado</span>
+                            <span class="value green">R$ 1.800</span>
+                        </div>
+                        <div class="info-line">
+                            <span class="label">Meta total</span>
+                            <span class="value">R$ 4.000</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="badge">45% concluído</span>
+                        <span class="remaining">Faltam R$ 2.200</span>
+                    </div>
+                </div>
+
+                <!-- Meta 3 - Primeiro Carro -->
+                <div class="meta-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="bi bi-car-front-fill"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Primeiro Carro 🚗</h3>
+                    <div class="card-info">
+                        <div class="info-line">
+                            <span class="label">Guardado</span>
+                            <span class="value green">R$ 8.000</span>
+                        </div>
+                        <div class="info-line">
+                            <span class="label">Meta total</span>
+                            <span class="value">R$ 20.000</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill" style="width: 40%"></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="badge">40% concluído</span>
+                        <span class="remaining">Faltam R$ 12.000</span>
+                    </div>
+                </div>
+
+                <!-- Card Nova Meta -->
+                <div class="meta-card new-meta-card" id="newMetaCard">
+                    <div class="new-meta-content">
+                        <i class="bi bi-plus-circle"></i>
+                        <h4>Criar Nova Meta</h4>
+                        <p>Defina um novo objetivo financeiro</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo de Metas -->
+            <div class="resumo-grid">
+                <div class="resumo-card">
+                    <div class="resumo-valor">2</div>
+                    <div class="resumo-label">✅ Metas concluídas</div>
+                </div>
+                <div class="resumo-card">
+                    <div class="resumo-valor">3</div>
+                    <div class="resumo-label">🔄 Em andamento</div>
+                </div>
+                <div class="resumo-card">
+                    <div class="resumo-valor">45%</div>
+                    <div class="resumo-label">📊 Progresso total</div>
+                </div>
+                <div class="resumo-card">
+                    <div class="resumo-valor">R$ 12.300</div>
+                    <div class="resumo-label">💰 Total guardado</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- ➕ MODAL NOVA TRANSAÇÃO                       -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="modalTransacao" tabindex="-1" aria-labelledby="modalTransacaoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTransacaoLabel">
+                        <i class="bi bi-plus-circle me-2"></i>Nova Transação
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <form id="formTransacao">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="txDescricao" class="form-label">Descrição *</label>
+                            <input type="text" class="form-control" id="txDescricao" placeholder="Ex: Salário, Aluguel..." required>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-7">
+                                <label for="txValor" class="form-label">Valor (R$) *</label>
+                                <input type="number" class="form-control" id="txValor" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="col-5">
+                                <label for="txTipo" class="form-label">Tipo *</label>
+                                <select class="form-select" id="txTipo" required>
+                                    <option value="" disabled selected>Selecione...</option>
+                                    <option value="receita">Receita</option>
+                                    <option value="despesa">Despesa</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txCategoria" class="form-label">Categoria *</label>
+                            <select class="form-select" id="txCategoria" required>
+                                <option value="" disabled selected>Selecione...</option>
+                                <option value="Trabalho">Trabalho</option>
+                                <option value="Extra">Renda Extra</option>
+                                <option value="Moradia">Moradia</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Educação">Educação</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Contas">Contas</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txData" class="form-label">Data</label>
+                            <input type="date" class="form-control" id="txData">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Salvar Transação</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ➕ MODAL NOVA META                            -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="modalNovaMeta" tabindex="-1" aria-labelledby="modalNovaMetaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalNovaMetaLabel">
+                        <i class="bi bi-flag-fill me-2"></i>Nova Meta Financeira
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <form id="formNovaMeta">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="nomeMeta" class="form-label">Nome da meta *</label>
+                            <input type="text" class="form-control" id="nomeMeta" placeholder="Ex: Viagem dos sonhos..." required>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label for="valorTotalMeta" class="form-label">Valor total (R$) *</label>
+                                <input type="number" class="form-control" id="valorTotalMeta" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="col-6">
+                                <label for="valorAtualMeta" class="form-label">Valor já guardado (R$)</label>
+                                <input type="number" class="form-control" id="valorAtualMeta" step="0.01" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="iconeMeta" class="form-label">Ícone</label>
+                            <select class="form-select" id="iconeMeta">
+                                <option value="bi-airplane-fill">✈️ Viagem</option>
+                                <option value="bi-laptop-fill">💻 Computador</option>
+                                <option value="bi-car-front-fill">🚗 Carro</option>
+                                <option value="bi-house-fill">🏠 Casa própria</option>
+                                <option value="bi-coin">💰 Reserva de emergência</option>
+                                <option value="bi-gift-fill">🎁 Presente</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="prazoMeta" class="form-label">Data limite (opcional)</label>
+                            <input type="date" class="form-control" id="prazoMeta">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Criar meta</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (necessário para modais e dropdowns) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ==================== PROTEÇÃO DE ACESSO ====================
+        if (!localStorage.getItem('bucksys_user')) {
+            window.location.href = "login.html";
+        }
+
+        // ==================== ELEMENTOS ====================
+        const userAvatar = document.getElementById('userAvatar');
+        const btnLogout = document.getElementById('btnLogout');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const btnNovaMeta = document.getElementById('btnNovaMeta');
+        const newMetaCard = document.getElementById('newMetaCard');
+        const formNovaMeta = document.getElementById('formNovaMeta');
+        const formTransacao = document.getElementById('formTransacao');
+
+        // Atualizar avatar com a primeira letra do nome salvo
+        const userData = JSON.parse(localStorage.getItem('bucksys_user') || '{}');
+        if (userData.nome && userAvatar) {
+            userAvatar.textContent = userData.nome.charAt(0).toUpperCase();
+        }
+
+        // Logout
+        if (btnLogout) {
+            btnLogout.addEventListener('click', () => {
+                if (confirm('Tem certeza que deseja sair?')) {
+                    localStorage.removeItem('bucksys_user');
+                    window.location.href = "login.html";
+                }
+            });
+        }
+
+        // Menu mobile toggle
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('show');
+                const expanded = sidebar.classList.contains('show');
+                menuToggle.setAttribute('aria-expanded', expanded);
+            });
+
+            // Fechar sidebar ao clicar fora (mobile)
+            document.addEventListener('click', (event) => {
+                const isMobile = window.innerWidth <= 991;
+                if (isMobile && sidebar.classList.contains('show')) {
+                    const isInside = sidebar.contains(event.target);
+                    const isToggle = menuToggle.contains(event.target);
+                    if (!isInside && !isToggle) {
+                        sidebar.classList.remove('show');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+        }
+
+        // Abrir modal Nova Meta
+        if (btnNovaMeta) {
+            btnNovaMeta.addEventListener('click', () => {
+                new bootstrap.Modal(document.getElementById('modalNovaMeta')).show();
+            });
+        }
+        if (newMetaCard) {
+            newMetaCard.addEventListener('click', () => {
+                new bootstrap.Modal(document.getElementById('modalNovaMeta')).show();
+            });
+        }
+
+        // Salvar nova meta (simulação)
+        if (formNovaMeta) {
+            formNovaMeta.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nome = document.getElementById('nomeMeta').value.trim();
+                const total = parseFloat(document.getElementById('valorTotalMeta').value);
+                const atual = parseFloat(document.getElementById('valorAtualMeta').value) || 0;
+                if (!nome || isNaN(total) || total <= 0) {
+                    alert("Preencha o nome e o valor total da meta corretamente.");
+                    return;
+                }
+                alert(`✅ Meta "${nome}" criada com sucesso!\nTotal: R$ ${total.toFixed(2)}\nGuardado: R$ ${atual.toFixed(2)}`);
+                bootstrap.Modal.getInstance(document.getElementById('modalNovaMeta')).hide();
+                formNovaMeta.reset();
+            });
+        }
+
+        // Salvar transação (simulação)
+        if (formTransacao) {
+            formTransacao.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const descricao = document.getElementById('txDescricao').value.trim();
+                const valor = parseFloat(document.getElementById('txValor').value);
+                const tipo = document.getElementById('txTipo').value;
+                const categoria = document.getElementById('txCategoria').value;
+                const data = document.getElementById('txData').value;
+
+                if (!descricao || isNaN(valor) || !tipo || !categoria) {
+                    alert("Preencha todos os campos obrigatórios.");
+                    return;
+                }
+
+                alert(`✅ Transação salva!\n${descricao}\nR$ ${valor.toFixed(2)} (${tipo === 'receita' ? 'Receita' : 'Despesa'})\nCategoria: ${categoria}\nData: ${data || 'hoje'}`);
+                bootstrap.Modal.getInstance(document.getElementById('modalTransacao')).hide();
+                formTransacao.reset();
+            });
+        }
+
+        // Data atual para o campo de data da transação
+        const hoje = new Date().toISOString().split('T')[0];
+        const dataInput = document.getElementById('txData');
+        if (dataInput && !dataInput.value) dataInput.value = hoje;
+    </script>
+</body>
+</html>

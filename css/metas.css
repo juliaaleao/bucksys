@@ -1,0 +1,188 @@
+/* ============================================
+   🎯 METAS - ESTILOS ESPECÍFICOS
+   (Não repetir estilos globais que já estão no style.css)
+   ============================================ */
+
+/* Grid de Metas */
+.metas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+}
+
+/* Cards individuais */
+.meta-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-xs);
+    border: 1px solid var(--gray-200);
+}
+
+.meta-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Ícone do card */
+.card-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--green-100);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-md);
+}
+
+.card-icon i {
+    font-size: 1.75rem;
+    color: var(--color-primary);
+}
+
+/* Título do card */
+.card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: var(--space-md);
+}
+
+/* Linhas de informação (guardado / total) */
+.info-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-xs);
+}
+
+.info-line .label {
+    font-size: var(--font-size-xs);
+    color: var(--gray-500);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.info-line .value {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--gray-800);
+}
+
+.info-line .value.green {
+    color: var(--color-success);
+}
+
+/* Barra de progresso */
+.progress-bar-custom {
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 100px;
+    overflow: hidden;
+    margin: var(--space-md) 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), var(--green-300));
+    border-radius: 100px;
+    transition: width 0.3s ease;
+}
+
+/* Footer do card (badge e restante) */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.badge {
+    background: var(--green-100);
+    color: var(--green-700);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+}
+
+.remaining {
+    font-size: var(--font-size-xs);
+    color: var(--gray-500);
+}
+
+/* Card "Nova Meta" */
+.new-meta-card {
+    background: var(--white);
+    border: 2px dashed var(--gray-300);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all var(--transition-base);
+}
+
+.new-meta-card:hover {
+    border-color: var(--color-primary);
+    background: var(--green-50);
+}
+
+.new-meta-content i {
+    font-size: 3rem;
+    color: var(--gray-400);
+    margin-bottom: var(--space-sm);
+}
+
+.new-meta-card:hover .new-meta-content i {
+    color: var(--color-primary);
+}
+
+/* Resumo de Metas */
+.resumo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+}
+
+.resumo-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    text-align: center;
+    border: 1px solid var(--gray-200);
+}
+
+.resumo-valor {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--color-primary), var(--green-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: var(--space-xs);
+}
+
+.resumo-label {
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+}
+
+/* Responsividade para os grids */
+@media (max-width: 1200px) {
+    .metas-grid,
+    .resumo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .metas-grid,
+    .resumo-grid {
+        grid-template-columns: 1fr;
+    }
+}

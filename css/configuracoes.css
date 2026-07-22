@@ -1,0 +1,40 @@
+.config-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-xs);
+        }
+        .config-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-sm);
+            border-bottom: 2px solid var(--green-100);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .config-title i {
+            color: var(--color-primary);
+        }
+        .avatar-preview {
+            width: 80px;
+            height: 80px;
+            background: var(--green-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: var(--space-sm);
+        }
+        @media (max-width: 768px) {
+            .config-section {
+                padding: var(--space-lg);
+            }
+        }

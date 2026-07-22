@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuckSys - Login</title>
+
+    <!-- CSS exclusivo do login -->
+    <link rel="stylesheet" href="css/login.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LADO ESQUERDO (FORMULÁRIO) -->
+    <div class="left">
+        <div class="brand">
+            <img src="assets/img/logo.png" alt="BuckSys">
+            <span>BuckSys - Seu dinheiro, sob controle.</span>
+        </div>
+
+        <p class="mini-text">Organize suas finanças. Simplifique sua vida.</p>
+
+        <div class="login-card">
+            <div class="input-box">
+                <label>E-mail</label>
+                <input type="email" id="emailLogin" placeholder="seu@email.com">
+            </div>
+
+            <div class="input-box">
+                <label>Senha</label>
+                <input type="password" id="senhaLogin" placeholder="********">
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="rememberMe"> Lembrar-me
+                </label>
+                <a href="esqueci-senha.html">Esqueceu a senha?</a>
+            </div>
+
+            <button onclick="login()">Entrar</button>
+
+            <div class="register">
+                Não tem uma conta?
+                <a href="cadastro.html">Cadastre-se gratuitamente</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            Termos • Privacidade
+        </div>
+    </div>
+
+    <!-- LADO DIREITO (INFORMAÇÕES) -->
+    <div class="right">
+        <h1>Organize suas finanças.<br>Simplifique sua vida.</h1>
+        <p>Controle total sobre receitas, despesas e investimentos em uma única plataforma.</p>
+
+        <div class="feature">
+            <div class="icon">📈</div>
+            <div>
+                <h3>Análises em tempo real</h3>
+                <p>Acompanhe gastos e receitas com gráficos inteligentes.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🛡️</div>
+            <div>
+                <h3>Segurança garantida</h3>
+                <p>Seus dados protegidos com criptografia.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <div>
+                <h3>Metas inteligentes</h3>
+                <p>Planeje seus objetivos financeiros.</p>
+            </div>
+        </div>
+
+        <div class="testimonial">
+            <p class="quote">
+                "Mudou completamente a forma como organizo meu dinheiro.
+                Nunca foi tão fácil acompanhar meus gastos."
+            </p>
+            <div class="user">
+                <div class="avatar">M</div>
+                <div>
+                    <strong>Maria Santos</strong>
+                    <span>Usuária desde 2024</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function login() {
+        const email = document.getElementById('emailLogin').value.trim();
+        const senha = document.getElementById('senhaLogin').value.trim();
+        const remember = document.getElementById('rememberMe').checked;
+
+        if (!email || !senha) {
+            alert("Preencha e-mail e senha.");
+            return;
+        }
+
+        // Simulação de autenticação (qualquer email/senha)
+        // Em um projeto real, você faria uma requisição para o backend.
+        const user = {
+            email: email,
+            nome: email.split('@')[0] || "Usuário",
+            logado: true
+        };
+
+        localStorage.setItem('bucksys_user', JSON.stringify(user));
+
+        if (remember) {
+            localStorage.setItem('bucksys_remember', email);
+        } else {
+            localStorage.removeItem('bucksys_remember');
+        }
+
+        alert("Login realizado com sucesso! Redirecionando...");
+        window.location.href = "dashboard.html";
+    }
+
+    // Preencher e-mail salvo se "lembrar-me" estava ativo
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedEmail = localStorage.getItem('bucksys_remember');
+        if (savedEmail) {
+            document.getElementById('emailLogin').value = savedEmail;
+            document.getElementById('rememberMe').checked = true;
+        }
+    });
+</script>
+
+</body>
+</html>
